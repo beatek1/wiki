@@ -10,7 +10,7 @@ html_heading_re = re.compile(r"h[1-6]")
 
 class CustomMarkdownConverter(MarkdownConverter):
 	# override markdownify's process_tag function to escape certain html tags instead of removing them
-	def process_tag(self, node, convert_as_inline, children_only=False):
+	def process_tag(self, node, convert_as_inline=False, children_only=False, **kwargs):
 		text = ""
 
 		# markdown headings or cells can't include
